@@ -88,22 +88,24 @@ export default function SubHero({
 
   return (
     <section className={healthy ? 'sub-hero' : 'sub-hero is-alert'}>
-      <Progress
-        type="circle"
-        className="sub-ring"
-        percent={pct}
-        status="normal"
-        size={156}
-        strokeColor={ringColor}
-        format={() => (
-          <span className="sub-ring-center">
-            <span className="sub-ring-value">{hasQuota ? `${pct.toFixed(1)}%` : '∞'}</span>
-            <span className="sub-ring-label">
-              {hasQuota ? t('usage') : t('subscription.unlimited')}
+      <div className="sub-ring-stage">
+        <Progress
+          type="circle"
+          className="sub-ring"
+          percent={pct}
+          status="normal"
+          size={162}
+          strokeColor={ringColor}
+          format={() => (
+            <span className="sub-ring-center">
+              <span className="sub-ring-value">{hasQuota ? `${pct.toFixed(1)}%` : '∞'}</span>
+              <span className="sub-ring-label">
+                {hasQuota ? t('usage') : t('subscription.unlimited')}
+              </span>
             </span>
-          </span>
-        )}
-      />
+          )}
+        />
+      </div>
       <div className="sub-hero-summary">
         <div className="sub-label">{hasQuota ? t('remained') : t('usage')}</div>
         <bdi className="sub-big">
