@@ -66,7 +66,9 @@ export default function SubHeader({ title, sId, email, lang, onLangChange }: Sub
         </span>
         <div className="sub-brand-text">
           <div className="sub-brand-title" dir="auto">
-            {title || 'v2x-ui'}
+            {!title || title === 'v2x-ui' || title === '3x-ui' || title === '3X-UI'
+              ? 'v2hype vpn'
+              : title}
           </div>
           <div className="sub-brand-id">
             <bdi>{email ? `${sId} - ${email}` : sId}</bdi>
