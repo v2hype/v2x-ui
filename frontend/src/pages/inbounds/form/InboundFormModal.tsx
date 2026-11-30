@@ -1257,6 +1257,7 @@ export default function InboundFormModal({
       {messageContextHolder}
       {modalContextHolder}
       <Modal
+        className="inbound-form-modal"
         open={open}
         title={title}
         okText={okText}

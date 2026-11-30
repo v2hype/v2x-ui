@@ -120,8 +120,6 @@
     "xray": "Xray Yapılandırmaları",
     "routing": "Yönlendirme",
     "outbounds": "Giden Bağlantılar",
-    "apiDocs": "API Belgeleri",
-    "sponsors": "Sponsorlar",
     "hosts": "Host'lar",
     "openMenu": "Menüyü aç",
     "pinSidebar": "Kenar çubuğunu sabitle",
@@ -2686,15 +2684,6 @@
         "badVlessRoute": "0 ile 65535 arasında tek bir sayı girin"
       },
       "dragToReorder": "{name} öğesini yeniden sıralamak için sürükleyin"
-    },
-    "sponsors": {
-      "title": "Sponsorlar",
-      "intro": "v2x-ui geliştirmesini destekleyen şirketler. Sponsor bağlantıları yeni sekmede açılır.",
-      "become": "Sponsor ol",
-      "tag": "Sponsor",
-      "visit": "Ziyaret et",
-      "yourBrand": "Markanız burada",
-      "yourBrandText": "Şirketinizi her gün v2x-ui açan binlerce sunucu yöneticisinin önüne çıkarın."
     }
   },
   "tgbot": {

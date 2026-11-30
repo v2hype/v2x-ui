@@ -207,7 +207,7 @@ export default function IndexPage() {
                 <div className="ov-page">
                   <div className="ov-hero-header">
                     <div>
-                      <h1 className="ov-hero-title">{t('menu.overview') || 'System Overview'}</h1>
+                      <h1 className="ov-hero-title">System Overview</h1>
                       <p className="ov-hero-subtitle">Real-time telemetry &amp; Xray core control</p>
                     </div>
                   </div>
