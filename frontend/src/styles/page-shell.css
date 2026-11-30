@@ -230,3 +230,7 @@ body.dark .ant-dropdown-menu-item-divider {
     padding: 8px;
   }
 }
+
+body {
+  font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}

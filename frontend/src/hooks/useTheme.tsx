@@ -105,6 +105,8 @@ const initialUltra = readUltra();
 const initialDark = resolveDark(initialMode, systemPrefersDark());
 applyDom(initialDark, initialUltra && initialDark);
 
+const FONT_FAMILY = "'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+
 const DARK_TOKENS = {
   colorBgBase: '#06080d',
   colorBgLayout: '#06080d',
@@ -116,6 +118,7 @@ const DARK_TOKENS = {
   colorInfo: '#3b82f6',
   colorLink: '#60a5fa',
   borderRadius: 10,
+  fontFamily: FONT_FAMILY,
 };
 const ULTRA_DARK_TOKENS = {
   colorBgBase: '#020408',
@@ -128,6 +131,7 @@ const ULTRA_DARK_TOKENS = {
   colorInfo: '#3b82f6',
   colorLink: '#60a5fa',
   borderRadius: 10,
+  fontFamily: FONT_FAMILY,
 };
 const DARK_LAYOUT_TOKENS = {
   bodyBg: '#06080d',
@@ -184,6 +188,7 @@ const LIGHT_CONTRAST_TOKENS = {
   colorInfo: '#2563eb',
   colorLink: '#2563eb',
   borderRadius: 10,
+  fontFamily: FONT_FAMILY,
   colorTextDescription: 'rgba(15, 23, 42, 0.62)',
   colorTextTertiary: 'rgba(15, 23, 42, 0.56)',
   colorTextPlaceholder: '#64748b',
