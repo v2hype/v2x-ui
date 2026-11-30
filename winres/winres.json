@@ -38,13 +38,13 @@
         },
         "info": {
           "0409": {
-            "CompanyName": "MHSanaei",
-            "FileDescription": "3X-UI web panel for Xray-core",
+            "CompanyName": "v2hype",
+            "FileDescription": "v2x-ui web panel for Xray-core",
             "FileVersion": "",
-            "InternalName": "3x-ui",
-            "LegalCopyright": "3X-UI contributors, licensed under GPL-3.0",
-            "OriginalFilename": "3x-ui.exe",
-            "ProductName": "3X-UI",
+            "InternalName": "v2x-ui",
+            "LegalCopyright": "v2x-ui contributors, licensed under GPL-3.0",
+            "OriginalFilename": "v2x-ui.exe",
+            "ProductName": "v2x-ui",
             "ProductVersion": ""
           }
         }
