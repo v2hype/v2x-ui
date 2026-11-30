@@ -316,24 +316,81 @@
   }
 }
 
+.ov-tile::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0.85), rgba(56, 189, 248, 0.85), transparent);
+  opacity: 0.7;
+  transition: opacity 0.25s ease;
+}
+
+.ov-tile:hover::before {
+  opacity: 1;
+}
+
 .ov-tile-head {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 14px calc(var(--ov-pad) + 82px + 12px) 0 var(--ov-pad);
+  padding: 16px calc(var(--ov-pad) + 82px + 12px) 0 var(--ov-pad);
   color: var(--ov-accent);
 }
 
-.ov-tile-icon {
+.ov-tile-icon-badge {
   display: inline-flex;
-  font-size: 15px;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ant-color-primary) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ant-color-primary) 26%, transparent);
+  color: var(--ant-color-primary);
+  font-size: 14px;
+}
+
+.ov-tile-main-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px var(--ov-pad) 0;
 }
 
 .ov-tile-value {
   display: flex;
   align-items: baseline;
   gap: 4px;
-  padding: 12px var(--ov-pad) 0;
+}
+
+.ov-tile-ring {
+  transform: rotate(-90deg);
+  flex-shrink: 0;
+}
+
+.ov-tile-ring-bg {
+  stroke: color-mix(in srgb, var(--ant-color-primary) 14%, transparent);
+}
+
+.ov-tile-ring-fg {
+  transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ov-tile-progress-wrap {
+  margin: 10px var(--ov-pad) 0;
+  height: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ant-color-primary) 12%, transparent);
+  overflow: hidden;
+}
+
+.ov-tile-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.45);
 }
 
 .ov-tile-number {

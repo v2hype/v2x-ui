@@ -1,18 +1,33 @@
 .subscription-page {
-  --bg-page: #e6e8ec;
-  --bg-card: #ffffff;
+  --bg-page: #f8fafc;
+  --bg-card: rgba(255, 255, 255, 0.88);
   min-height: 100vh;
-  background: var(--bg-page);
+  position: relative;
+  overflow-x: hidden;
+  background: radial-gradient(ellipse at 50% 0%, #eff6ff 0%, #ffffff 70%);
 }
 
 .subscription-page.is-dark {
-  --bg-page: #1a1b1f;
-  --bg-card: #23252b;
+  --bg-page: #05070c;
+  --bg-card: rgba(13, 17, 26, 0.84);
+  background: radial-gradient(ellipse at 50% 0%, #0d1b38 0%, #05070c 68%);
 }
 
 .subscription-page.is-dark.is-ultra {
-  --bg-page: #000;
-  --bg-card: #101013;
+  --bg-page: #020408;
+  --bg-card: rgba(8, 11, 18, 0.88);
+  background: radial-gradient(ellipse at 50% 0%, #081226 0%, #020408 65%);
+}
+
+@keyframes subCardIn {
+  from {
+    opacity: 0;
+    transform: perspective(1000px) translateY(20px) rotateX(3deg) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1000px) translateY(0) rotateX(0deg) scale(1);
+  }
 }
 
 .subscription-page .ant-layout,
@@ -23,30 +38,47 @@
 .sub-content {
   position: relative;
   z-index: 1;
-  padding: 32px 16px;
+  padding: 36px 16px;
 }
 
 .sub-card {
-  max-width: 880px;
+  max-width: 900px;
   margin: 0 auto;
+  animation: subCardIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .subscription-page .sub-card {
-  border-radius: 12px;
+  border-radius: 22px;
   background: var(--bg-card);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(37, 99, 235, 0.16);
+  box-shadow:
+    0 20px 50px rgba(37, 99, 235, 0.1),
+    0 4px 12px rgba(0, 0, 0, 0.04);
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease;
 }
 
 .subscription-page.is-dark .sub-card {
+  border-color: rgba(59, 130, 246, 0.24);
   box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    0 24px 64px rgba(0, 0, 0, 0.65),
+    0 0 80px rgba(37, 99, 235, 0.16),
+    inset 0 1px 0 rgba(147, 197, 253, 0.18);
 }
 
 .subscription-page.is-dark.is-ultra .sub-card {
+  border-color: rgba(59, 130, 246, 0.18);
   box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.6),
-    inset 0 1px 0 rgba(255, 255, 255, 0.025);
+    0 24px 64px rgba(0, 0, 0, 0.85),
+    0 0 60px rgba(37, 99, 235, 0.12),
+    inset 0 1px 0 rgba(147, 197, 253, 0.12);
+}
+
+.sub-card:hover {
+  transform: perspective(1000px) translateY(-2px);
 }
 
 .sub-card > .ant-card-body {
@@ -104,10 +136,9 @@
   align-items: center;
   justify-content: center;
   border-radius: 13px;
-  background: var(--ant-color-primary);
-  color: #fff;
-  font-size: 20px;
-  font-weight: 600;
+  background: color-mix(in srgb, var(--ant-color-primary) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ant-color-primary) 28%, transparent);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--ant-color-primary) 18%, transparent);
 }
 
 .sub-brand-text {
@@ -539,5 +570,39 @@ a.sub-row-title:hover {
 
   .sub-qr-card {
     display: none;
+  }
+}
+
+/* 3D interactive depth for subscription stats, links, configs, and app cards */
+.sub-stat,
+.sub-app-card,
+.sub-link-row,
+.sub-config-row {
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease !important;
+  border-radius: 14px !important;
+}
+
+.sub-stat:hover,
+.sub-app-card:hover,
+.sub-link-row:hover,
+.sub-config-row:hover {
+  transform: perspective(800px) translateY(-3px) rotateX(1deg);
+  border-color: rgba(59, 130, 246, 0.42) !important;
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.14) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sub-card {
+    animation: none;
+  }
+  .sub-card:hover,
+  .sub-stat:hover,
+  .sub-app-card:hover,
+  .sub-link-row:hover,
+  .sub-config-row:hover {
+    transform: none;
   }
 }

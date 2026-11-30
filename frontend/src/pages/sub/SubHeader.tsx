@@ -7,10 +7,10 @@ import {
   MoonOutlined,
   SunOutlined,
   TranslationOutlined,
-  WifiOutlined,
 } from '@ant-design/icons';
 
 import { LanguageManager } from '@/utils';
+import { V2xLogo } from '@/components/brand/V2xLogo';
 import { pauseAnimationsUntilLeave, themeModeKey, useTheme } from '@/hooks/useTheme';
 
 interface SubHeaderProps {
@@ -57,17 +57,16 @@ export default function SubHeader({ title, sId, email, lang, onLangChange }: Sub
       <MoonFilled aria-hidden />
     );
   const themeLabel = `${t('menu.theme')}: ${t(themeModeKey(mode, isUltra))}`;
-  const initial = Array.from(title)[0]?.toUpperCase();
 
   return (
     <header className="sub-header">
       <div className="sub-brand">
         <span className="sub-brand-mark" aria-hidden="true">
-          {initial ?? <WifiOutlined aria-hidden />}
+          <V2xLogo size={32} />
         </span>
         <div className="sub-brand-text">
           <div className="sub-brand-title" dir="auto">
-            {title || t('subscription.title')}
+            {title || 'v2x-ui'}
           </div>
           <div className="sub-brand-id">
             <bdi>{email ? `${sId} - ${email}` : sId}</bdi>

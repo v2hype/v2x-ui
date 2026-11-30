@@ -47,6 +47,11 @@ export default function VitalTile({
     [data, meanColor],
   );
 
+  const clamped = Math.max(0, Math.min(100, available ? percent : 0));
+  const ringR = 16;
+  const ringC = 2 * Math.PI * ringR;
+  const ringOffset = ringC * (1 - clamped / 100);
+
   return (
     <Card
       hoverable
@@ -56,18 +61,46 @@ export default function VitalTile({
       aria-labelledby={labelId}
     >
       <div className="ov-tile-head">
-        <span className="ov-tile-icon">{icon}</span>
+        <span className="ov-tile-icon-badge">{icon}</span>
         <span className="ov-kicker" id={labelId}>
           {label}
         </span>
       </div>
 
-      <div className="ov-tile-value">
-        <span className="ov-tile-number">{available ? percent.toFixed(1) : '—'}</span>
-        {available && <span className="ov-tile-unit">%</span>}
+      <div className="ov-tile-main-row">
+        <div className="ov-tile-value">
+          <span className="ov-tile-number">{available ? percent.toFixed(1) : '—'}</span>
+          {available && <span className="ov-tile-unit">%</span>}
+        </div>
+        {available && (
+          <svg className="ov-tile-ring" width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
+            <circle className="ov-tile-ring-bg" cx="21" cy="21" r={ringR} strokeWidth="3.5" fill="none" />
+            <circle
+              className="ov-tile-ring-fg"
+              cx="21"
+              cy="21"
+              r={ringR}
+              strokeWidth="3.5"
+              fill="none"
+              stroke={statusColor}
+              strokeDasharray={ringC}
+              strokeDashoffset={ringOffset}
+              strokeLinecap="round"
+            />
+          </svg>
+        )}
       </div>
 
       <div className="ov-tile-detail">{available ? detail : '—'}</div>
+
+      {available && (
+        <div className="ov-tile-progress-wrap" aria-hidden="true">
+          <div
+            className="ov-tile-progress-fill"
+            style={{ width: `${clamped}%`, backgroundColor: statusColor }}
+          />
+        </div>
+      )}
 
       <div className="ov-tile-foot">
         <span dir="auto">{available ? footLeft : '—'}</span>
