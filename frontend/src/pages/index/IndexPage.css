@@ -29,11 +29,23 @@
   gap: 14px;
 }
 
+@keyframes ovCardIn {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translateY(12px) rotateX(2deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(900px) translateY(0) rotateX(0deg);
+  }
+}
+
 .ov-hero-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 4px 2px 2px;
+  padding: 6px 4px 2px;
+  animation: ovCardIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .ov-hero-title {
@@ -62,6 +74,10 @@
   border-radius: 14px;
   background: var(--bg-card);
   border: 1px solid var(--ant-color-border-secondary);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.14),
+    inset 0 1px 0 rgba(96, 165, 250, 0.14);
+  animation: ovCardIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
 }
 
 .ov-state {
@@ -244,15 +260,24 @@
   border-radius: 14px !important;
   background: var(--bg-card);
   border: 1px solid var(--ant-color-border-secondary);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 rgba(96, 165, 250, 0.14);
+  animation: ovCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
   transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    transform 0.2s ease;
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
 .ov-tile:hover {
-  border-color: rgba(59, 130, 246, 0.35);
-  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.12);
+  transform: perspective(900px) translateY(-4px) rotateX(1.2deg);
+  border-color: rgba(59, 130, 246, 0.45);
+  box-shadow:
+    0 18px 38px rgba(37, 99, 235, 0.18),
+    0 0 24px rgba(59, 130, 246, 0.12),
+    inset 0 1px 0 rgba(147, 197, 253, 0.28);
 }
 
 .ov-wide-card {
@@ -260,6 +285,35 @@
   border-radius: 14px !important;
   background: var(--bg-card);
   border: 1px solid var(--ant-color-border-secondary);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(96, 165, 250, 0.14);
+  animation: ovCardIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ov-wide-card:hover {
+  transform: perspective(1000px) translateY(-3px);
+  border-color: rgba(59, 130, 246, 0.4);
+  box-shadow:
+    0 20px 44px rgba(37, 99, 235, 0.16),
+    inset 0 1px 0 rgba(147, 197, 253, 0.24);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ov-hero-header,
+  .ov-bar,
+  .ov-tile,
+  .ov-wide-card {
+    animation: none;
+  }
+  .ov-tile:hover,
+  .ov-wide-card:hover {
+    transform: none;
+  }
 }
 
 .ov-tile-head {

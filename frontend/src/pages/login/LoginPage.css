@@ -271,6 +271,17 @@
   text-align: center;
 }
 
+@keyframes loginCardIn {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translateY(18px) rotateX(3deg) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(900px) translateY(0) rotateX(0deg) scale(1);
+  }
+}
+
 .login-card {
   position: relative;
   width: 100%;
@@ -282,7 +293,15 @@
   box-shadow: var(--shadow-card);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   backdrop-filter: blur(24px) saturate(180%);
+  animation: loginCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease;
   z-index: 2;
+}
+
+.login-card:hover {
+  transform: perspective(900px) translateY(-3px);
 }
 
 .login-card::before {

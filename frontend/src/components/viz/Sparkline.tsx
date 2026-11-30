@@ -313,9 +313,11 @@ export default function Sparkline(props: SparklineProps) {
       fill: (u, sidx) => {
         const { ctx, bbox } = u;
         const color = seriesColor(sidx);
+        const topAlpha = cfgRef.current.fillOpacity ?? 0.28;
         const grad = ctx.createLinearGradient(0, bbox.top, 0, bbox.top + bbox.height);
-        grad.addColorStop(0, hexToRgba(color, cfgRef.current.fillOpacity ?? 0.22));
-        grad.addColorStop(1, hexToRgba(color, 0));
+        grad.addColorStop(0, hexToRgba(color, topAlpha));
+        grad.addColorStop(0.55, hexToRgba(color, topAlpha * 0.42));
+        grad.addColorStop(1, hexToRgba(color, 0.02));
         return grad;
       },
       paths: uPlot.paths.spline?.(),

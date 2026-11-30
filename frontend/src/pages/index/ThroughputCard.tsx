@@ -32,7 +32,7 @@ export default function ThroughputCard({
   const { t } = useTranslation();
   const { token } = theme.useToken();
   const accent = token.colorPrimary;
-  const downColor = token.colorTextTertiary;
+  const downColor = '#38bdf8';
   const available = status.metricAvailable('netTraffic');
 
   const referenceLines = useMemo(
@@ -91,9 +91,9 @@ export default function ThroughputCard({
           data={available ? up : []}
           data2={available ? down : []}
           labels={labels}
-          height={isMobile ? 140 : 186}
-          strokeWidth={1.75}
-          fillOpacity={0.24}
+          height={isMobile ? 150 : 204}
+          strokeWidth={2.4}
+          fillOpacity={0.42}
           showTooltip
           showLegend={false}
           valueMax={null}

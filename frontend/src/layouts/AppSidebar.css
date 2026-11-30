@@ -381,6 +381,9 @@ body.dark .ant-drawer-body .drawer-menu .ant-menu-item-group-list {
   background-color: color-mix(in srgb, var(--ant-color-primary) 18%, transparent) !important;
   color: var(--ant-color-primary) !important;
   font-weight: 600;
+  box-shadow:
+    0 4px 14px color-mix(in srgb, var(--ant-color-primary) 18%, transparent),
+    inset 0 1px 0 rgba(147, 197, 253, 0.18);
 }
 
 .sider-nav .ant-menu-item-active:not(.ant-menu-item-selected),
@@ -391,4 +394,5 @@ body.dark .ant-drawer-body .drawer-menu .ant-menu-item-group-list {
 .drawer-menu .ant-menu-item:not(.ant-menu-item-selected):not(.ant-menu-item-disabled):hover {
   background-color: color-mix(in srgb, var(--ant-color-primary) 10%, transparent) !important;
   color: var(--ant-color-primary) !important;
+  transform: translateX(3px);
 }
