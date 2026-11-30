@@ -22,7 +22,6 @@ import { useStatusQuery } from '@/api/queries/useStatusQuery';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import AppSidebar from '@/layouts/AppSidebar';
 import { LazyMount } from '@/components/utility';
-import SponsorSlot from '@/components/sponsor/SponsorSlot';
 import { setMessageInstance } from '@/utils/messageBus';
 import OverviewActionBar from './OverviewActionBar';
 import VitalTile from './VitalTile';
@@ -206,6 +205,12 @@ export default function IndexPage() {
                 />
               ) : (
                 <div className="ov-page">
+                  <div className="ov-hero-header">
+                    <div>
+                      <h1 className="ov-hero-title">{t('menu.overview') || 'System Overview'}</h1>
+                      <p className="ov-hero-subtitle">Real-time telemetry &amp; Xray core control</p>
+                    </div>
+                  </div>
                   <OverviewActionBar
                     status={status}
                     isMobile={isMobile}
@@ -225,8 +230,6 @@ export default function IndexPage() {
                     onOpenPanelUpdate={() => setPanelUpdateOpen(true)}
                     onOpenVersionSwitch={() => setVersionOpen(true)}
                   />
-
-                  <SponsorSlot slot="dashboard" />
 
                   {health && (
                     <div className="ov-health" style={{ color: health.color }}>

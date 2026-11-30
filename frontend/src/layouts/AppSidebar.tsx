@@ -141,9 +141,10 @@ function ThemeCycleButton({
 
 function readSidebarPinned() {
   try {
-    return localStorage.getItem(SIDEBAR_PINNED_KEY) === 'true';
+    const raw = localStorage.getItem(SIDEBAR_PINNED_KEY);
+    return raw === null ? true : raw === 'true';
   } catch {
-    return false;
+    return true;
   }
 }
 
@@ -304,8 +305,8 @@ export default function AppSidebar() {
   }
 
   const toMenuItems = useCallback(
-    (items: typeof tabs): MenuProps['items'] =>
-      items.map((tab) => {
+    (items: typeof tabs, grouped = false): MenuProps['items'] => {
+      const mapItem = (tab: (typeof tabs)[number]) => {
         const Icon = tab.icon;
         if (tab.key === '/settings') {
           return {
@@ -324,8 +325,25 @@ export default function AppSidebar() {
           };
         }
         return { key: tab.key, icon: <Icon aria-hidden />, label: tab.title, title: '' };
-      }),
-    [settingsChildren, xrayChildren],
+      };
+
+      if (!grouped || railCollapsed) {
+        return items.map(mapItem);
+      }
+
+      const coreKeys = new Set(['/', '/inbounds', '/clients', '/groups']);
+      const infraKeys = new Set(['/nodes', '/hosts', '/xray']);
+      const core = items.filter((i) => coreKeys.has(i.key)).map(mapItem);
+      const infra = items.filter((i) => infraKeys.has(i.key)).map(mapItem);
+      const sys = items.filter((i) => !coreKeys.has(i.key) && !infraKeys.has(i.key)).map(mapItem);
+
+      return [
+        ...(core.length ? [{ type: 'group' as const, label: 'Core', children: core }] : []),
+        ...(infra.length ? [{ type: 'group' as const, label: 'Infrastructure', children: infra }] : []),
+        ...(sys.length ? [{ type: 'group' as const, label: 'System', children: sys }] : []),
+      ];
+    },
+    [settingsChildren, xrayChildren, railCollapsed],
   );
 
   const openLink = useCallback(
@@ -432,7 +450,7 @@ export default function AppSidebar() {
           openKeys={railCollapsed ? undefined : openKeys}
           onOpenChange={(keys) => setOpenKeys(keys as string[])}
           className="sider-nav"
-          items={toMenuItems(navItems)}
+          items={toMenuItems(navItems, true)}
           onClick={onMenuClick}
         />
         <Menu
@@ -535,7 +553,7 @@ export default function AppSidebar() {
           openKeys={openKeys}
           onOpenChange={(keys) => setOpenKeys(keys as string[])}
           className="drawer-menu drawer-nav"
-          items={toMenuItems(navItems)}
+          items={toMenuItems(navItems, true)}
           onClick={(info) => {
             onMenuClick(info);
             setDrawerOpen(false);

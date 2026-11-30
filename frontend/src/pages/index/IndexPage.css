@@ -26,7 +26,29 @@
 .ov-page {
   display: flex;
   flex-direction: column;
-  gap: var(--ov-gap);
+  gap: 14px;
+}
+
+.ov-hero-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 2px 2px;
+}
+
+.ov-hero-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ant-color-text);
+  line-height: 1.25;
+}
+
+.ov-hero-subtitle {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--ov-label);
 }
 
 /* — action bar — */
@@ -36,6 +58,10 @@
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--ant-color-border-secondary);
 }
 
 .ov-state {
@@ -215,10 +241,25 @@
 .ov-tile {
   position: relative;
   overflow: hidden;
+  border-radius: 14px !important;
+  background: var(--bg-card);
+  border: 1px solid var(--ant-color-border-secondary);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.ov-tile:hover {
+  border-color: rgba(59, 130, 246, 0.35);
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.12);
 }
 
 .ov-wide-card {
   position: relative;
+  border-radius: 14px !important;
+  background: var(--bg-card);
+  border: 1px solid var(--ant-color-border-secondary);
 }
 
 .ov-tile-head {
